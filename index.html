@@ -1,366 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousef Soliman | Cloud Engineer</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c25">
+<title>Yousef Soliman | Cloud Engineer</title>
+<style>
+    :root {
+        color-scheme: dark;
+        --text: #e8e5de;
+        --muted: #c0cbd0;
+        --accent: #a4d2c8;
+        --gold: #e8c68e;
+        --icons: #b8c9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+        isolation: isolate;
+        background: #101c25;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    body::before {
+        content: "";
+        position: fixed;
+        inset: -10px;
+        z-index: -2;
+        pointer-events: none;
+        background: #101c25 url("background.webp") center 46% / cover no-repeat;
+        filter: blur(3px);
+    }
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(145deg, rgba(14,24,33,.28), rgba(14,24,33,.48));
+    }
+    .container {
+        width: 100%;
+        max-width: 580px;
+        padding: 30px 24px 26px;
+        background: rgba(16,28,37,.78);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(192,203,208,.28);
+        border-radius: 24px;
+        box-shadow: 0 18px 65px rgba(0,0,0,.28);
+        text-align: center;
+    }
+    h1 { font-size: 32px; letter-spacing: -.6px; margin: 0 0 12px; line-height: 1.2; }
+    .role { color: var(--accent); font-size: 20px; font-weight: 600; line-height: 1.4; }
+    .subtitle { color: var(--muted); font-size: 14px; margin: 12px 0; line-height: 1.6; }
+    .certification { color: var(--gold); font-size: 14px; margin: 20px 0; line-height: 1.6; }
+    .certification a { color: inherit; text-decoration: none; }
+    .certification a:hover, .certification a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+    .link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(35,50,60,.85);
+        border: 1px solid #788c96;
+        color: var(--text);
+        padding: 18px 14px;
+        margin: 12px 0;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background .2s ease, border-color .2s ease;
+    }
+    @media (hover: hover) {
+        .link:hover { background: #354a53; border-color: var(--accent); }
+    }
+    .link:active { background: #354a53; border-color: var(--accent); }
+    :where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .icon {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+    .contact { border-top: 1px solid rgba(192,203,208,.30); margin-top: 20px; padding-top: 16px; }
+    .contact h2 { color: var(--accent); font-size: 16px; font-weight: 600; margin: 10px 0 12px; }
+    .contact-item { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 8px 0; }
+    .contact-item a { color: var(--text); text-decoration: none; font-size: 14px; overflow-wrap: anywhere; }
+    .contact-item a:hover { color: var(--accent); }
+    .contact-item > .icon { color: var(--icons); }
+    .copy-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+        color: var(--icons);
+        border: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        cursor: pointer;
+        border-radius: 8px;
+        flex-shrink: 0;
+        font-size: 18px;
+    }
+    .copy-btn:hover { color: var(--accent); background: rgba(164,210,200,.10); }
+    .copy-btn.copied { color: #b8e1ba; }
+    footer { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 18px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 480px) {
+        body { align-items: flex-start; padding: 168px 12px 20px; }
+        body::before {
+            inset: -4px;
+            background-size: 100% auto;
+            background-position: center top;
+            filter: blur(2px);
+            -webkit-mask-image: linear-gradient(#000 0, #000 210px, transparent 445px);
+            mask-image: linear-gradient(#000 0, #000 210px, transparent 445px);
         }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b1120;
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 768px;
-            padding: 32px 20px;
-            background: #0f172a;
-            border-radius: 20px;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 32px;
-            margin: 0 0 12px;
-        }
-
-        .role {
-            color: #38bdf8;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .subtitle {
-            color: #94a3b8;
-            font-size: 14px;
-            margin: 14px 0;
-        }
-
-        .certification {
-            color: #fbbf24;
-            font-size: 14px;
-            margin: 20px 0;
-        }
-
-        .certification a {
-            color: inherit;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .certification a:hover {
-            text-decoration: underline;
-        }
-
-        .link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            color: #f8fafc;
-            padding: 19px;
-            margin: 12px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .link:hover {
-            background: #334155;
-            border-color: #38bdf8;
-        }
-
-        .icon {
-            width: 17px;
-            height: 17px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.7;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            flex-shrink: 0;
-        }
-
-        .contact {
-            border-top: 1px solid #334155;
-            margin-top: 20px;
-            padding-top: 20px;
-        }
-
-        .contact h2 {
-            color: #38bdf8;
-            font-size: 16px;
-            margin-bottom: 18px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin: 14px 0;
-        }
-
-        .contact-item a {
-            color: #f8fafc;
-            text-decoration: none;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-item a:hover {
-            color: #38bdf8;
-        }
-
-        .contact-item > .icon {
-            color: #94a3b8;
-        }
-
-        .copy-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            color: #cbd5e1;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 5px;
-            flex-shrink: 0;
-        }
-
-        .copy-btn:hover {
-            color: #38bdf8;
-            background: #1e293b;
-        }
-
-        footer {
-            color: #94a3b8;
-            font-size: 12px;
-            line-height: 1.8;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 12px;
-            }
-
-            .container {
-                padding: 28px 14px;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-
-            .contact-item {
-                gap: 6px;
-            }
-
-            .contact-item a {
-                font-size: 13px;
-            }
-        }
-    </style>
+        .container { padding: 27px 14px 23px; border-radius: 22px; }
+        h1 { font-size: 28px; }
+        .role { font-size: 19px; }
+        .contact-item { gap: 6px; }
+        .contact-item a { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; }
+    }
+</style>
 </head>
-
 <body>
-
-    <main class="container">
-
-        <h1>Yousef Soliman</h1>
-
-        <div class="role">Junior Cloud Engineer</div>
-
-        <p class="subtitle">
-            Cloud Support | DevOps
-        </p>
-
-        <p class="certification">
-            <a href="AWS_Certified_Cloud_Practitioner.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="View AWS Certification">
-                AWS Certified Cloud Practitioner
-            </a>
-        </p>
-
-        <!-- CV -->
-
-        <a class="link"
-           href="Yousef_Soliman_CV.pdf"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            View My CV
-
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16
-                a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 2v6h6M8 13h8M8 17h8"/>
-            </svg>
-
-        </a>
-
-        <!-- GitHub -->
-
-        <a class="link"
-           href="https://github.com/y0usefAhmed"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            GitHub Portfolio
-
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9
-                a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8
-                A5.3 5.3 0 0 0 18.8 5 5 5 0 0 0 18.7 1
-                S17.5.7 15 2.5a13.4 13.4 0 0 0-7 0
-                C5.5.7 4.3 1 4.3 1A5 5 0 0 0 4.2 5
-                a5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8
-                a3.4 3.4 0 0 0-.9 2.6V22"/>
-            </svg>
-
-        </a>
-
-        <!-- LinkedIn -->
-
-        <a class="link"
-           href="https://www.linkedin.com/in/youssef-soliman-995247203"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            LinkedIn Profile
-
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-                <path d="M10 21V9h4v2a4 4 0 0 1 8 2v8h-4v-7
-                a2 2 0 0 0-4 0v7z"/>
-            </svg>
-
-        </a>
-
-        <!-- Contact Information -->
-
-        <section class="contact">
-
-            <h2>Contact Information</h2>
-
-            <!-- Phone Number -->
-
-            <div class="contact-item">
-
-                <button class="copy-btn"
-                    onclick="copyText('+971562232262', this)"
-                    aria-label="Copy phone number"
-                    title="Copy phone number">
-
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="8" y="8" width="12"
-                              height="12" rx="2"/>
-                        <path d="M16 8V6a2 2 0 0 0-2-2H6
-                        a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
-                    </svg>
-
-                </button>
-
-                <a href="tel:+971562232262">
-                    +971 56 223 2262
-                </a>
-
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2
-                    A19.8 19.8 0 0 1 11 18.7
-                    a19.5 19.5 0 0 1-6-6
-                    A19.8 19.8 0 0 1 2.1 4
-                    2 2 0 0 1 4.1 2h3
-                    a2 2 0 0 1 2 1.7l.6 3
-                    a2 2 0 0 1-.6 2.1L7.8 10
-                    a16 16 0 0 0 6.2 6.2l1.2-1.3
-                    a2 2 0 0 1 2.1-.6l3 .6
-                    a2 2 0 0 1 1.7 2z"/>
-                </svg>
-
-            </div>
-
-            <!-- Email Address -->
-
-            <div class="contact-item">
-
-                <button class="copy-btn"
-                    onclick="copyText('yousefahmed0212@gmail.com', this)"
-                    aria-label="Copy email address"
-                    title="Copy email address">
-
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="8" y="8" width="12"
-                              height="12" rx="2"/>
-                        <path d="M16 8V6a2 2 0 0 0-2-2H6
-                        a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
-                    </svg>
-
-                </button>
-
-                <a href="mailto:yousefahmed0212@gmail.com">
-                    yousefahmed0212@gmail.com
-                </a>
-
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2" y="4" width="20"
-                          height="16" rx="2"/>
-                    <path d="m2 6 10 7L22 6"/>
-                </svg>
-
-            </div>
-
-        </section>
-
-        <footer>
-            AWS · Linux · Terraform · Kubernetes · Docker
-        </footer>
-
-    </main>
-
-    <script>
-        async function copyText(text, button) {
-            try {
-                await navigator.clipboard.writeText(text);
-
-                const original = button.innerHTML;
-
-                button.disabled = true;
-                button.textContent = "✓";
-                button.style.color = "#22c55e";
-
-                setTimeout(() => {
-                    button.innerHTML = original;
-                    button.style.color = "";
-                    button.disabled = false;
-                }, 1500);
-
-            } catch (error) {
-                alert("Please copy manually: " + text);
-            }
-        }
-    </script>
-
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8A5.3 5.3 0 0 0 18.8 5 5 5 0 0 0 18.7 1S17.5.7 15 2.5a13.4 13.4 0 0 0-7 0C5.5.7 4.3 1 4.3 1A5 5 0 0 0 4.2 5a5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8a3.4 3.4 0 0 0-.9 2.6V22"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 21V9h4v2a4 4 0 0 1 8 2v8h-4v-7a2 2 0 0 0-4 0v7z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11 18.7a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.2-1.3a2 2 0 0 1 2.1-.6l3 .6a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></symbol>
+</svg>
+<main class="container">
+    <h1>Yousef Soliman</h1>
+    <div class="role">Junior Cloud Engineer</div>
+    <p class="subtitle">Cloud Support | DevOps</p>
+    <p class="certification"><a href="AWS_Certified_Cloud_Practitioner.pdf" target="_blank" rel="noopener noreferrer" title="View AWS Certification">AWS Certified Cloud Practitioner</a></p>
+    <a class="link" href="Yousef_Soliman_CV.pdf" target="_blank" rel="noopener noreferrer">View My CV <svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg></a>
+    <a class="link" href="https://github.com/y0usefAhmed" target="_blank" rel="noopener noreferrer">GitHub Portfolio <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg></a>
+    <a class="link" href="https://www.linkedin.com/in/youssef-soliman-995247203" target="_blank" rel="noopener noreferrer">LinkedIn Profile <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
+    <section class="contact">
+        <h2>Contact Information</h2>
+        <div class="contact-item">
+            <button type="button" class="copy-btn" onclick="copyText('+971562232262', this)" aria-label="Copy phone number" title="Copy phone number"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <a href="tel:+971562232262">+971 56 223 2262</a>
+            <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
+        </div>
+        <div class="contact-item">
+            <button type="button" class="copy-btn" onclick="copyText('yousefahmed0212@gmail.com', this)" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <a href="mailto:yousefahmed0212@gmail.com">yousefahmed0212@gmail.com</a>
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+        </div>
+        <span id="copy-status" role="status" class="sr-only"></span>
+    </section>
+    <footer>AWS · Linux · Terraform · Kubernetes · Docker</footer>
+</main>
+<script>
+async function copyText(text, button) {
+    try {
+        await navigator.clipboard.writeText(text);
+        const original = button.innerHTML;
+        button.disabled = true;
+        button.textContent = '✓';
+        button.classList.add('copied');
+        document.getElementById('copy-status').textContent = 'Copied to clipboard.';
+        setTimeout(() => {
+            button.innerHTML = original;
+            button.classList.remove('copied');
+            button.disabled = false;
+            document.getElementById('copy-status').textContent = '';
+        }, 1500);
+    } catch (error) {
+        alert('Please copy manually: ' + text);
+    }
+}
+</script>
 </body>
 </html>
